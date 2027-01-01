@@ -1,4 +1,4 @@
-
+#!/bin/bash
 
 function count_files {
     find . -maxdepth 1 -type f | wc -l
@@ -23,17 +23,16 @@ correct=$(count_files)
 
 while true
 do
-    echo "Enter your guess:"
-    read guess
+    read -p "Enter your guess: " guess
 
     if ! [[ "$guess" =~ ^[0-9]+$ ]]; then
         echo "Please enter a valid number."
-        continue
-    fi
-
-    if check_guess "$guess" "$correct"; then
-        break
+    else
+        check_guess "$guess" "$correct"
+        if [ $? -eq 0 ]; then
+            break
+        fi
     fi
 done
 
-echo "Game over. Thank you for playing!"
+echo "Thank you for playing!"
